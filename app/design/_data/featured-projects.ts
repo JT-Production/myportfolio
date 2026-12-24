@@ -1,0 +1,106 @@
+import { getProjectById } from "../../../constants/projects";
+import type { Project } from "../../../types";
+
+type DesignProjectConfig = {
+  id: string;
+  displayName?: string;
+  previewUrl?: string;
+  category: string;
+  highlights: string[];
+  featured?: boolean;
+  isVisible: boolean;
+};
+
+export type DesignProject = {
+  project: Project;
+  displayName: string;
+  previewUrl?: string;
+  category: string;
+  highlights: string[];
+  featured: boolean;
+};
+
+const designProjectConfig: DesignProjectConfig[] = [
+  {
+    id: "3",
+    category: "Creative Agency Website",
+    highlights: [
+      "Creative direction",
+      "Website design",
+      "Typography and layout",
+      "Responsive experiences",
+      "Interaction design",
+    ],
+    featured: true,
+    isVisible: true,
+  },
+  {
+    id: "13",
+    category: "Corporate & Real Estate Website",
+    highlights: [
+      "Information architecture",
+      "Corporate website design",
+      "Responsive layouts",
+      "Audience-specific journeys",
+      "Developer handoff",
+    ],
+    isVisible: true,
+  },
+  {
+    id: "12",
+    displayName: "Makehouse (formerly Createen)",
+    category: "Education & Creative Learning",
+    highlights: [
+      "Brand identity",
+      "Creative direction",
+      "Course discovery",
+      "Learning experiences",
+      "Visual consistency",
+    ],
+    isVisible: true,
+  },
+  {
+    id: "10",
+    category: "Digital Marketplace",
+    highlights: [
+      "User journeys",
+      "Marketplace design",
+      "Creator and buyer dashboards",
+      "Information architecture",
+    ],
+    isVisible: true,
+  },
+  {
+    id: "21",
+    displayName: "LAPO Enterprise Internet Banking",
+    category: "Enterprise Fintech",
+    highlights: [
+      "Complex user journeys",
+      "Dashboard design",
+      "Role-based interfaces",
+      "Design systems",
+      "Developer collaboration",
+    ],
+    isVisible: true,
+  },
+];
+
+export function getDesignProjects(): DesignProject[] {
+  return designProjectConfig.flatMap((config) => {
+    if (!config.isVisible) return [];
+
+    const project = getProjectById(config.id);
+    if (!project) return [];
+
+    return [
+      {
+        project,
+        displayName: config.displayName ?? project.title,
+        previewUrl: config.previewUrl,
+        category: config.category,
+        highlights: config.highlights,
+        featured: config.featured ?? false,
+      },
+    ];
+  });
+}

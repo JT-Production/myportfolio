@@ -43,4 +43,4 @@ Project editing includes separate cover and gallery upload controls. Each upload
 
 ## Deploy
 
-Deploy to Vercel as a standard Next.js app. Add the Firebase and Cloudinary public configuration values to the deployment's environment variables, then redeploy. Keep `.env.local` out of version control.
+Deploy to Vercel as a standard Next.js app. To enable the CMS on the live site, add all six Firebase web app variables (`NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`, `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`, and `NEXT_PUBLIC_FIREBASE_APP_ID`) to the **Production** environment, then create a new production deployment. `NEXT_PUBLIC_*` values are embedded into the browser bundle at build time, so changing them does not update an existing deployment. Add the Cloudinary public configuration values if media uploads are needed. Keep `.env.local` out of version control.

@@ -36,7 +36,7 @@ export default function AdminLoginPage() {
     return (
       <AdminMessage
         title="Firebase setup required"
-        detail="Copy the Firebase web app values from .env.example to .env.local, then configure Email/Password sign-in and provision an enabled admin account."
+        detail="Add all six NEXT_PUBLIC_FIREBASE_* web app variables to Vercel's Production environment and create a new deployment. Then configure Email/Password sign-in and provision an enabled admin account."
         action={
           <Link href="/" className="text-sm text-blue-200 hover:text-white">
             Return to portfolio

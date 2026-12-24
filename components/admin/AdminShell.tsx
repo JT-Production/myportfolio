@@ -56,7 +56,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     return (
       <AdminMessage
         title="Firebase setup required"
-        detail="Add the Firebase web app values to .env.local, create Firestore, enable Email/Password sign-in, and add your UID to admins before using the CMS."
+        detail="Add all six NEXT_PUBLIC_FIREBASE_* web app variables to Vercel's Production environment, then create a new deployment. Also create Firestore, enable Email/Password sign-in, and add your UID to admins."
         action={
           <Link
             href="/admin/login"
