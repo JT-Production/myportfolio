@@ -11,6 +11,7 @@ export interface Project {
   description: string;
   technologies: string[];
   image?: string;
+  previewUrl?: string;
   gallery?: ProjectImage[];
   theme: string;
   featured?: boolean;

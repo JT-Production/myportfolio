@@ -80,6 +80,10 @@ export function toProject(record: ContentRecord): Project | null {
     company: typeof record.company === "string" ? record.company : undefined,
     period: typeof record.period === "string" ? record.period : undefined,
     image: typeof record.image === "string" && record.image ? record.image : undefined,
+    previewUrl:
+      typeof record.previewUrl === "string" && record.previewUrl
+        ? record.previewUrl
+        : undefined,
     gallery: Array.isArray(record.gallery)
       ? record.gallery.filter(
           (item): item is { src: string; alt: string; caption?: string } =>

@@ -85,18 +85,22 @@ const designProjectConfig: DesignProjectConfig[] = [
   },
 ];
 
-export function getDesignProjects(): DesignProject[] {
+export function getDesignProjects(
+  sourceProjects: Project[] = [],
+): DesignProject[] {
   return designProjectConfig.flatMap((config) => {
     if (!config.isVisible) return [];
 
-    const project = getProjectById(config.id);
+    const project =
+      sourceProjects.find((item) => item.id === config.id) ??
+      getProjectById(config.id);
     if (!project) return [];
 
     return [
       {
         project,
         displayName: config.displayName ?? project.title,
-        previewUrl: config.previewUrl,
+        previewUrl: config.previewUrl ?? project.previewUrl,
         category: config.category,
         highlights: config.highlights,
         featured: config.featured ?? false,

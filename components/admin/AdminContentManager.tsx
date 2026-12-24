@@ -17,6 +17,7 @@ import {
   ProjectGalleryImage,
   ProjectImageFields,
 } from "./ProjectImageFields";
+import { ProjectPreviewField } from "./ProjectPreviewField";
 
 const templates: Record<string, Record<string, unknown>> = {
   projects: {
@@ -31,6 +32,7 @@ const templates: Record<string, Record<string, unknown>> = {
     period: "",
     technologies: [],
     image: "",
+    previewUrl: "",
     gallery: [],
     theme: "default",
     featured: false,
@@ -138,6 +140,10 @@ export function AdminContentManager({
   const projectCover =
     projectValues && typeof projectValues.image === "string"
       ? projectValues.image
+      : "";
+  const projectPreviewUrl =
+    projectValues && typeof projectValues.previewUrl === "string"
+      ? projectValues.previewUrl
       : "";
   const projectGallery = parseGallery(projectValues?.gallery);
 
@@ -305,6 +311,17 @@ export function AdminContentManager({
           !Array.isArray(values.caseStudy.learnings))
       ) {
         throw new Error("Projects need a title, summary, category, role and technology arrays, plus a case study with overview, challenge, contributions and learnings.");
+      }
+      if (collectionName === "projects" && "previewUrl" in values) {
+        if (
+          typeof values.previewUrl !== "string" ||
+          (values.previewUrl.trim() &&
+            !/^https?:\/\/\S+$/.test(values.previewUrl.trim()))
+        ) {
+          throw new Error(
+            "Live preview URL must be empty or a complete http:// or https:// URL.",
+          );
+        }
       }
       if (
         collectionName !== "projects" &&
@@ -668,39 +685,50 @@ export function AdminContentManager({
             </span>
           </div>
           {collectionName === "projects" && (
-            <ProjectImageFields
-              coverImage={projectCover}
-              gallery={projectGallery}
-              disabled={!projectValues || saving}
-              onCoverUploaded={(image) =>
-                handleProjectImageUpload(image, "cover")
-              }
-              onGalleryUploaded={(image) =>
-                handleProjectImageUpload(image, "gallery")
-              }
-              onCoverRemove={() =>
-                updateProjectJson((values) => {
-                  delete values.image;
-                })
-              }
-              onGalleryRemove={(index) =>
-                updateProjectJson((values) => {
-                  values.gallery = parseGallery(values.gallery).filter(
-                    (_, galleryIndex) => galleryIndex !== index,
-                  );
-                })
-              }
-              onGalleryChange={(index, field, value) =>
-                updateProjectJson((values) => {
-                  values.gallery = parseGallery(values.gallery).map(
-                    (item, galleryIndex) =>
-                      galleryIndex === index
-                        ? { ...item, [field]: value }
-                        : item,
-                  );
-                })
-              }
-            />
+            <>
+              <ProjectPreviewField
+                previewUrl={projectPreviewUrl}
+                disabled={!projectValues || saving}
+                onChange={(value) =>
+                  updateProjectJson((values) => {
+                    values.previewUrl = value;
+                  })
+                }
+              />
+              <ProjectImageFields
+                coverImage={projectCover}
+                gallery={projectGallery}
+                disabled={!projectValues || saving}
+                onCoverUploaded={(image) =>
+                  handleProjectImageUpload(image, "cover")
+                }
+                onGalleryUploaded={(image) =>
+                  handleProjectImageUpload(image, "gallery")
+                }
+                onCoverRemove={() =>
+                  updateProjectJson((values) => {
+                    delete values.image;
+                  })
+                }
+                onGalleryRemove={(index) =>
+                  updateProjectJson((values) => {
+                    values.gallery = parseGallery(values.gallery).filter(
+                      (_, galleryIndex) => galleryIndex !== index,
+                    );
+                  })
+                }
+                onGalleryChange={(index, field, value) =>
+                  updateProjectJson((values) => {
+                    values.gallery = parseGallery(values.gallery).map(
+                      (item, galleryIndex) =>
+                        galleryIndex === index
+                          ? { ...item, [field]: value }
+                          : item,
+                    );
+                  })
+                }
+              />
+            </>
           )}
           <textarea
             aria-label="Content JSON"

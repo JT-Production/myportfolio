@@ -7,18 +7,15 @@ import { DesignHero } from "./_components/design-hero";
 import { DesignNavigation } from "./_components/design-navigation";
 import { DesignProcess } from "./_components/design-process";
 import { SelectedWork } from "./_components/selected-work";
-import { getDesignProjects } from "./_data/featured-projects";
 import styles from "./design.module.css";
 
 export default function DesignPage() {
-  const projects = getDesignProjects();
-
   return (
     <div className={styles.page} data-design-route>
       <DesignNavigation />
       <main>
         <DesignHero />
-        <SelectedWork projects={projects} />
+        <SelectedWork />
         <DesignAbout />
         <DesignExpertise />
         <DesignProcess />
