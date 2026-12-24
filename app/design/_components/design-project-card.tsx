@@ -10,6 +10,23 @@ type DesignProjectCardProps = {
   index: number;
 };
 
+function getFigmaThumbnailUrl(previewUrl?: string) {
+  if (!previewUrl) return undefined;
+
+  try {
+    const url = new URL(previewUrl);
+    if (url.hostname !== "www.figma.com") return undefined;
+
+    const segments = url.pathname.split("/").filter(Boolean);
+    if (segments[0] !== "design" || !segments[1]) return undefined;
+
+    const nodeId = url.searchParams.get("node-id") || "0-1";
+    return `https://www.figma.com/file/${segments[1]}/thumbnail?node-id=${encodeURIComponent(nodeId)}&in-better-link-exp=true`;
+  } catch {
+    return undefined;
+  }
+}
+
 export function DesignProjectCard({
   item,
   index,
@@ -22,9 +39,10 @@ export function DesignProjectCard({
     highlights,
     featured,
   } = item;
-  const visual = project.image ? (
+  const imageUrl = project.image || getFigmaThumbnailUrl(previewUrl);
+  const visual = imageUrl ? (
     <Image
-      src={optimizedCloudinaryUrl(project.image, featured ? 1800 : 1200)}
+      src={optimizedCloudinaryUrl(imageUrl, featured ? 1800 : 1200)}
       alt={`${displayName} project cover`}
       fill
       priority={featured}

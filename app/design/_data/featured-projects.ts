@@ -3,6 +3,7 @@ import type { Project } from "../../../types";
 
 type DesignProjectConfig = {
   id: string;
+  fallbackId?: string;
   displayName?: string;
   previewUrl?: string;
   category: string;
@@ -47,8 +48,8 @@ const designProjectConfig: DesignProjectConfig[] = [
     isVisible: true,
   },
   {
-    id: "12",
-    displayName: "Makehouse (formerly Createen)",
+    id: "cpmAoWoAKnmQ1kaqOsbx",
+    fallbackId: "12",
     category: "Education & Creative Learning",
     highlights: [
       "Brand identity",
@@ -93,7 +94,7 @@ export function getDesignProjects(
 
     const project =
       sourceProjects.find((item) => item.id === config.id) ??
-      getProjectById(config.id);
+      getProjectById(config.fallbackId ?? config.id);
     if (!project) return [];
 
     return [
