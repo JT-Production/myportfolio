@@ -21,6 +21,15 @@ export type DesignProject = {
   featured: boolean;
 };
 
+export type MobileDesignProject = {
+  name: string;
+  category: string;
+  projectId?: string;
+  coverImage: string;
+  coverAlt: string;
+  previewUrl: string;
+};
+
 const designProjectConfig: DesignProjectConfig[] = [
   {
     id: "3",
@@ -83,6 +92,41 @@ const designProjectConfig: DesignProjectConfig[] = [
       "Developer collaboration",
     ],
     isVisible: true,
+  },
+];
+
+export const mobileDesignProjects: MobileDesignProject[] = [
+  {
+    name: "Girl Pocket",
+    category: "Mobile Finance",
+    projectId: "16",
+    coverImage: "/assets/project-mobile.png",
+    coverAlt: "Girl Pocket mobile app cover",
+    previewUrl: "", // Paste the Girl Pocket live preview URL here.
+  },
+  {
+    name: "Seeker Pay",
+    category: "Mobile Payments",
+    coverImage: "/assets/project-saas.png",
+    coverAlt: "Seeker Pay mobile app cover",
+    previewUrl: "", // Paste the Seeker Pay live preview URL here.
+  },
+  {
+    name: "Africaribmart",
+    category: "Mobile Marketplace",
+    projectId: "1",
+    coverImage:
+      "https://res.cloudinary.com/dmvwjmy23/image/upload/v1782173601/Portfolio/iphone-14-pro-max-concrete-background_nohq39.png",
+    coverAlt: "Africaribmart mobile marketplace cover",
+    previewUrl: "", // Paste the Africaribmart live preview URL here.
+  },
+  {
+    name: "LAPO Mobile App UI",
+    category: "Mobile Banking",
+    projectId: "9",
+    coverImage: "/assets/project-mobile.png",
+    coverAlt: "LAPO mobile banking app cover",
+    previewUrl: "", // Paste the LAPO Mobile App UI live preview URL here.
   },
 ];
 

@@ -279,6 +279,47 @@
   line-height: 1.65;
 }
 
+.projectTabs {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 32px;
+  border: 1px solid #252525;
+  border-radius: 999px;
+  background: #111111;
+  padding: 4px;
+}
+
+.projectTab {
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 18px;
+  color: #a3a3a3;
+  background: transparent;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.projectTab:hover {
+  color: #f5f5f5;
+}
+
+.projectTabActive {
+  color: #080808;
+  background: #f5f5f5;
+}
+
+.projectTabActive:hover {
+  color: #080808;
+}
+
+.projectTabPanel {
+  min-height: 420px;
+}
+
 .projectCard {
   overflow: hidden;
   border: 1px solid #252525;
@@ -457,6 +498,97 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
+}
+
+.mobileProjectGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.mobileProjectCard {
+  overflow: hidden;
+  border: 1px solid #252525;
+  border-radius: 22px;
+  background: #111111;
+}
+
+.mobileProjectVisual {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #1b1b1b;
+}
+
+.mobileProjectImage {
+  object-fit: cover;
+  transition: transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.mobileProjectCard:hover .mobileProjectImage {
+  transform: scale(1.025);
+}
+
+.mobileProjectContent {
+  display: flex;
+  min-height: 260px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 34px;
+}
+
+.mobileProjectNumber {
+  margin: 0;
+  color: #a3a3a3;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mobileProjectName {
+  margin: 42px 0 24px;
+  font-size: clamp(2rem, 4vw, 4.2rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.mobileProjectActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+}
+
+.mobileProjectLink {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #727272;
+  padding-bottom: 5px;
+  color: #f5f5f5;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.mobileProjectLink svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 180ms ease;
+}
+
+.mobileProjectLink:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.mobileProjectPending {
+  color: #727272;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .projectGrid .projectVisual {
@@ -728,6 +860,8 @@
 .projectVisualLink:focus-visible,
 .projectCaseStudy:focus-visible,
 .projectPreview:focus-visible,
+.projectTab:focus-visible,
+.mobileProjectLink:focus-visible,
 .contactEmail:focus-visible,
 .footerLink:focus-visible,
 .socialList a:focus-visible {
@@ -808,6 +942,10 @@
     grid-template-columns: 1fr;
   }
 
+  .mobileProjectGrid {
+    grid-template-columns: 1fr;
+  }
+
   .experienceItem {
     grid-template-columns: 140px 1fr;
   }
@@ -878,6 +1016,21 @@
 
   .projectContent,
   .projectCardFeatured .projectContent {
+    padding: 26px;
+  }
+
+  .projectTabs {
+    width: 100%;
+  }
+
+  .projectTab {
+    flex: 1;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .mobileProjectContent {
+    min-height: 220px;
     padding: 26px;
   }
 
